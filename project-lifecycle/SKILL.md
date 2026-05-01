@@ -357,6 +357,58 @@ DORA 参考：读取 `references/dora-metrics.md`
 
 ---
 
+## 团队协作铁律
+
+以下三条规则来自实际 feedback，优先级最高，任何模式执行时都必须遵守：
+
+### 铁律 1：先设计稿，再代码
+
+任何 UI 或交互变更，固定顺序：
+
+1. 读 Figma 现有设计
+2. 用 `use_figma` 改设计稿
+3. 截图确认
+4. 再动前后端代码
+
+**不许跳过设计环节。** 即使"只是小改一下"，也要走设计稿确认流程。
+
+### 铁律 2：改完自动 commit + push
+
+本地项目改完一个有意义的改动单元就立刻：
+
+```bash
+git add <相关文件>
+git commit -m "动词开头的中文提交信息"
+git push
+```
+
+不等用户说"提交"。但以下情况例外：
+- 改了一半别提交（半成品不上远端）
+- 含敏感信息（token/key/密码）要停下问用户
+- 受保护分支（main/master）走 PR，不直接 commit
+
+commit message 要求：
+- 中文、动词开头（"接入""修""补""重写""拆""合并"）
+- 不写废话（"update""fix bug""improve code"）
+
+### 铁律 3：每对话开新分支 + 不自动合 main
+
+进项目第一步看分支：
+
+```bash
+git branch --show-current
+# 如果在 main → 立刻 checkout -b feature/xxx
+```
+
+规则：
+- 所有 commit/push 落在 feature 分支上
+- 不自动 merge/rebase 回 main
+- 不自动开 PR
+- 不直接在 main commit
+- 跨项目联动（前后端同一需求）两边用同名分支前缀（如 `feature/user-auth`）
+
+---
+
 ## 输出规范
 
 所有文档为 Markdown 格式，遵循以下规则：
